@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <!--
+    个人作品集（单页，纯 HTML / CSS / JS，无构建工具）
+    index.html  页面结构与文案：首屏、项目卡片、关于、联系方式、项目详情弹窗
+    styles.css  全部样式
+    script.js   项目详情数据与交互；卡片按钮上的 data-project 与其 projects 对象的键一一对应
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="机器视觉、深度学习与桌面工具项目作品集：Faster R-CNN 目标检测、工业零件计数平台、求职台 JobDesk 与 MRZH Multibox。">
+  <meta name="theme-color" content="#f3f0e9">
+  <title data-year>作品集 · Portfolio 2026</title>
+
+  <!-- 分享卡片（Open Graph / Twitter） -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="个人作品集">
+  <meta property="og:title" content="作品集 · 机器视觉 / 桌面工具 / AI 实践">
+  <meta property="og:description" content="机器视觉、深度学习与桌面工具项目作品集：Faster R-CNN 目标检测、工业零件计数平台、求职台 JobDesk 与 MRZH Multibox。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="作品集 · 机器视觉 / 桌面工具 / AI 实践">
+  <meta name="twitter:description" content="机器视觉、深度学习与桌面工具项目作品集：Faster R-CNN 目标检测、工业零件计数平台、求职台 JobDesk 与 MRZH Multibox。">
+  <!--
+    下面几项依赖真实域名，部署时再填（都必须是绝对地址）：
+      <link rel="canonical" href="https://你的域名/">
+      <meta property="og:url" content="https://你的域名/">
+      <meta property="og:image" content="https://你的域名/assets/og-cover.png">
+      <meta name="twitter:image" content="https://你的域名/assets/og-cover.png">
+    og-cover.png 建议 1200×630；封面图就位前，可先把上面的 twitter:card 改成 summary。
+  -->
+
+  <!--
+    结构化数据模板（上线并确定域名后启用：去掉本注释外层，把占位内容换成真实信息）：
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "（姓名）",
+        "url": "https://你的域名/",
+        "jobTitle": "（职位方向）",
+        "knowsAbout": ["机器视觉", "深度学习", "桌面应用", "效率工具"]
+      }
+    }
+    </script>
+  -->
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e44c2b'/%3E%3Cpath d='M18 48V16h15c10 0 16 5 16 14S43 44 33 44h-7v4H18zm8-12h7c5 0 8-2 8-6s-3-6-8-6h-7v12z' fill='%23f3f0e9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="返回首页">
+      <span class="brand-mark" aria-hidden="true">P.</span>
+      <span class="brand-text">PORTFOLIO<span data-year>© 2026</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="打开导航菜单">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="primary-navigation" aria-label="主要导航">
+      <a href="#work"><span>01</span> 精选作品</a>
+      <a href="#about"><span>02</span> 关于我</a>
+      <a href="#contact"><span>03</span> 联系方式</a>
+    </nav>
+
+    <a class="availability" href="#contact"><i aria-hidden="true"></i> 开放合作</a>
+  </header>
+
+  <main id="main-content">
+    <!-- 首屏 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="hero-meta reveal">
+        <p>机器视觉 / 桌面工具 / AI 实践</p>
+        <p>SELECTED PROJECTS · BUILT TO SOLVE</p>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="title-line reveal">让技术，成为</span>
+        <span class="title-line title-line--indent reveal"><em>真正好用</em> 的工具<span class="accent-dot">。</span></span>
+      </h1>
+
+      <div class="hero-footer reveal">
+        <p class="hero-intro">从工业现场与真实问题出发，<br>把算法、模型与代码做成可使用的工具。</p>
+        <a class="round-link" href="#work" aria-label="浏览精选作品">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+          <span>浏览作品</span>
+        </a>
+        <p class="hero-edition">SELECTED WORK<br>LOCAL PROJECTS · REAL BUILDS</p>
+      </div>
+
+      <!-- 环形印章：文字沿 #stamp-path 排布，长度以圆周为限，加词前先量长度 -->
+      <div class="hero-stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="stamp-path" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+          <text><textPath href="#stamp-path">VISION · SOFTWARE · AI</textPath></text>
+        </svg>
+        <span>P</span>
+      </div>
+    </section>
+
+    <!-- 精选作品：卡片的展示顺序就是这里的书写顺序，编号写在 .visual-index 里 -->
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal">
+        <p class="section-kicker"><span>01</span> SELECTED WORK</p>
+        <h2 id="work-title">每个项目，<br>都解决一个具体问题。</h2>
+        <p class="section-note">从实际问题出发，<br>展示真实功能与实现路径。</p>
+      </div>
+
+      <div class="project-list">
+        <!-- 04 Faster R-CNN：训练曲线图（训练损失 / 验证检测与真实框数量之比） -->
+        <article class="project project--offset reveal">
+          <div class="project-visual visual-rcnn" aria-label="Faster R-CNN 训练曲线：训练损失与验证检测/真实比">
+            <span class="visual-index">01 / 04</span>
+            <span class="rcnn-word" aria-hidden="true">DETECT</span>
+            <figure class="rcnn-result">
+              <img src="assets/rcnn-training-curves.png" alt="Faster R-CNN 训练曲线：两个 epoch 的训练损失从 1.84 降到 0.64，验证检测/真实比两轮均为 0" width="1125" height="900" loading="lazy" decoding="async">
+              <figcaption aria-hidden="true"><span>PASCAL VOC2012</span><span>TRAINING CURVES</span></figcaption>
+            </figure>
+            <div class="rcnn-model" aria-hidden="true"><small>TORCHVISION MODEL</small><strong>Faster<br>R-CNN</strong><span>ResNet-50 + FPN</span></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <p class="project-type">深度学习 · 目标检测 · 训练与推理</p>
+              <h3>Faster R-CNN <span>/ 目标检测实验</span></h3>
+              <p class="project-summary">基于 Torchvision 在 PASCAL VOC2012 子集上复现 Faster R-CNN：采样 100 张图训练 2 个 epoch，记录损失与验证曲线，并跑通单图／批量推理。</p>
+            </div>
+            <button class="project-open" type="button" data-project="rcnn" aria-label="查看 Faster R-CNN 目标检测实验项目详情">
+              <span>查看项目</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 05 零件计数平台：暂无截图，用首字母徽标占位 -->
+        <article class="project project--wide reveal">
+          <div class="project-visual visual-badge visual-badge--counting" aria-label="工业零件计数平台项目徽标">
+            <span class="visual-index">02 / 04</span>
+            <div class="badge-card" aria-hidden="true">
+              <strong>CP</strong>
+              <span>YOLOv8s-OBB · PYQT5</span>
+            </div>
+            <span class="visual-caption">DETECT · TRACK · COUNT</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <p class="project-type">机器视觉 · 旋转框检测 · 毕业设计</p>
+              <h3>零件计数平台 <span>/ 旋转框检测与计数</span></h3>
+              <p class="project-summary">用 YOLOv8s-obb 检出 27 类零件并计数，PyQt5 界面打通采集、触发、记录与报表的毕业设计。</p>
+            </div>
+            <button class="project-open" type="button" data-project="counting" aria-label="查看零件计数平台项目详情">
+              <span>查看项目</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 06 求职台 JobDesk：暂无截图，用首字母徽标占位 -->
+        <article class="project project--offset reveal">
+          <div class="project-visual visual-badge visual-badge--jobdesk" aria-label="求职台 JobDesk 项目徽标">
+            <span class="visual-index">03 / 04</span>
+            <div class="badge-card" aria-hidden="true">
+              <strong>JD</strong>
+              <span>NODE.JS · ZERO DEPENDENCIES</span>
+            </div>
+            <span class="visual-caption">MATCH · PITCH · TRACK</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <p class="project-type">效率工具 · Node.js · 本地应用</p>
+              <h3>求职台 JobDesk <span>/ 本地求职工作台</span></h3>
+              <p class="project-summary">零依赖的本地求职工作台：JD 打分排序、话术生成、投递记录与进度看板，数据只存在本机。</p>
+            </div>
+            <button class="project-open" type="button" data-project="jobdesk" aria-label="查看求职台 JobDesk 项目详情">
+              <span>查看项目</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 07 MRZH Multibox：暂无截图，用首字母徽标占位 -->
+        <article class="project project--wide project--last reveal">
+          <div class="project-visual visual-badge visual-badge--mrzh" aria-label="MRZH Multibox 项目徽标">
+            <span class="visual-index">04 / 04</span>
+            <div class="badge-card" aria-hidden="true">
+              <strong>MB</strong>
+              <span>C# · WINFORMS · WIN32</span>
+            </div>
+            <span class="visual-caption">LAUNCH · TILE · MIX</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <p class="project-type">桌面工具 · C# · Win32 API</p>
+              <h3>MRZH Multibox <span>/ 客户端多开与窗口排版</span></h3>
+              <p class="project-summary">C# WinForms 单文件多开工具：一键拉起多个客户端、按版式排窗、等比缩放并管理各窗口音量。</p>
+            </div>
+            <button class="project-open" type="button" data-project="mrzh" aria-label="查看 MRZH Multibox 项目详情">
+              <span>查看项目</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="about-top reveal">
+        <p class="section-kicker section-kicker--light"><span>02</span> ABOUT THE WORK</p>
+        <p class="about-aside">BUILD CLEARLY.<br>VERIFY PRACTICALLY.</p>
+      </div>
+
+      <div class="about-layout">
+        <h2 class="reveal" id="about-title">在算法与现场之间，<br>寻找<span>能落地</span>的答案。</h2>
+        <div class="about-copy reveal">
+          <p>这里收录我在机器视觉、深度学习与桌面工具方向的项目实践：从目标检测实验、旋转框零件计数，到求职工作台与 Windows 桌面工具，关注的是工具能否真正解决问题。</p>
+          <p>我习惯把复杂能力拆成清晰的工作流：让操作可理解、过程可观察、结果可验证，也让代码与真实使用场景保持连接。</p>
+          <div class="skill-list" aria-label="项目技术方向">
+            <span>机器视觉</span><span>深度学习</span><span>桌面应用</span><span>效率工具</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principles reveal">
+        <article><span>01</span><h3>从现场问题出发</h3><p>先看清采集、检测、通讯或训练中的真实任务，再组织技术方案。</p></article>
+        <article><span>02</span><h3>让流程清晰可见</h3><p>把复杂功能拆成可理解的操作路径，让配置、状态和结果都有迹可循。</p></article>
+        <article><span>03</span><h3>用结果验证实现</h3><p>通过真实界面、项目文档与测试输出展示能力，不用虚构指标代替证据。</p></article>
+      </div>
+    </section>
+
+    <!-- 联系方式：邮箱为占位，上线前替换 -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-meta reveal">
+        <p class="section-kicker"><span>03</span> GET IN TOUCH</p>
+        <p>有一个想法、一个项目，<br>或者只是想打个招呼？</p>
+      </div>
+      <h2 class="reveal" id="contact-title">让我们一起，<br>做点<a href="https://github.com/MoonlitFlee">有意思的事<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M15 65 65 15M25 15h40v40"/></svg></a></h2>
+      <div class="contact-bottom reveal">
+        <a class="email-link" href="https://github.com/MoonlitFlee">github.com/MoonlitFlee</a>
+        <p>GitHub · 欢迎交流项目与合作</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#top"><span class="brand-mark">P.</span><span class="brand-text">PORTFOLIO<span data-year>© 2026</span></span></a>
+    <p>机器视觉 · 桌面工具 · AI 实践</p>
+    <a class="back-to-top" href="#top">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
+  </footer>
+
+  <!-- 项目详情弹窗：内容由 script.js 按被点击按钮的 data-project 填充 -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="关闭项目详情">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+      <p class="dialog-kicker" id="dialog-kicker"></p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-lead" id="dialog-lead"></p>
+      <div class="dialog-details">
+        <div><span>项目概述</span><p id="dialog-background"></p></div>
+        <div><span>核心实现</span><p id="dialog-solution"></p></div>
+      </div>
+      <dl class="dialog-meta">
+        <div><dt>项目类型</dt><dd id="dialog-type"></dd></div>
+        <div><dt>关键技术</dt><dd id="dialog-stack"></dd></div>
+        <div><dt>核心能力</dt><dd id="dialog-capabilities"></dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>
